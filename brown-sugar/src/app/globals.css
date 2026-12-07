@@ -727,18 +727,6 @@
     color: var(--bs-gold);
   }
   
-  .link-button {
-    display: block;
-    margin: 14px auto 0;
-    padding: 6px 10px;
-    border: 0;
-    background: none;
-    color: rgba(240, 238, 233, 0.6);
-    font-size: 13.5px;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    cursor: pointer;
-  }
   
   /* Confetti (one burst, CSS only) */
   .confetti {

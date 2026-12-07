@@ -7,7 +7,7 @@ import { formatGuessDate } from "@/lib/registration";
 
 const CONFETTI = Array.from({ length: 12 }, (_, i) => i);
 
-export default function SuccessScreen({ registration, onReset }) {
+export default function SuccessScreen({ registration }) {
   const titleRef = useRef(null);
 
   // Move focus to the title (screen readers announce the success).
@@ -58,9 +58,6 @@ export default function SuccessScreen({ registration, onReset }) {
           <PinIcon width={17} height={17} />
           بومهل، نتلاقاو على قريب!
         </p>
-        <button type="button" className="link-button" onClick={onReset}>
-          تسجيل شخص آخر
-        </button>
       </footer>
     </section>
   );

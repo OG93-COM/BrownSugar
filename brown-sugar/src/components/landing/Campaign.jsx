@@ -14,7 +14,7 @@ export default function Campaign() {
   }
 
   if (registration) {
-    return <SuccessScreen registration={registration} onReset={() => setRegistration(null)} />;
+    return <SuccessScreen registration={registration} />;
   }
 
   return <RegistrationForm onSuccess={handleSuccess} />;
