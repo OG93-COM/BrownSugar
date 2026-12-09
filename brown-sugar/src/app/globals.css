@@ -573,190 +573,314 @@
     text-align: center;
   }
   
-  /* ---------- Success view ---------- */
-  
-  .success {
-    position: relative;
-    justify-content: center;
-    padding-block: var(--gap);
-  }
-  
-  .success__check {
-    display: grid;
-    place-items: center;
-    margin-top: var(--gap);
-    color: var(--bs-gold-light);
-    filter: drop-shadow(0 0 18px rgba(246, 219, 164, 0.6));
-  }
-  
-  .success__check svg {
-    width: clamp(64px, 10dvh, 84px);
-    height: auto;
-  }
-  
-  .check__ring {
-    stroke-dasharray: 176;
-    stroke-dashoffset: 176;
-    animation: draw 0.7s ease-out 0.1s forwards;
-  }
-  
-  .check__tick {
-    stroke-dasharray: 40;
-    stroke-dashoffset: 40;
-    animation: draw 0.45s ease-out 0.65s forwards;
-  }
-  
-  .success__title {
-    margin: 12px 0 calc(var(--gap) * 0.9);
-    color: var(--bs-cream);
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(38px, 6.4dvh, 54px);
-    line-height: 1.2;
-    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
-    outline: none;
-  }
-  
-  .success__guess {
-    margin: calc(var(--gap) * 1.1) 0 0;
-    padding: 6px 16px;
-    border: 1px solid rgba(222, 176, 114, 0.4);
-    border-radius: 999px;
-    background: rgba(67, 20, 4, 0.5);
-    color: var(--bs-peach);
-    font-size: 15px;
-  }
-  
-  .success__guess strong {
-    color: var(--bs-gold-light);
-  }
-  
-  .success__lead {
-    margin: calc(var(--gap) * 1.1) 0 0;
-    color: var(--bs-cream);
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(20px, 3dvh, 24px);
-  }
-  
-  .prize {
-    position: relative;
-    width: 100%;
-    margin-top: calc(var(--gap) * 1.3);
-    padding: 22px 22px 22px 64px;
-    border: 1.5px solid var(--bs-gold);
-    border-radius: 22px;
-    background: linear-gradient(180deg, rgba(47, 26, 14, 0.6), rgba(28, 12, 5, 0.75));
-    box-shadow: 0 0 30px rgba(226, 180, 116, 0.18), inset 0 0 24px rgba(226, 180, 116, 0.08);
+/* ---------- Success view (celebration) ---------- */
 
-  }
-  
-  .prize__gift {
-    position: absolute;
-    left: -14px;
-    top: 50%;
-    transform: translateY(-50%) rotate(-10deg);
-    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
-    animation: float 3s ease-in-out infinite;
-  }
-  
-  .prize__text {
-    margin: 0;
-    color: var(--bs-gold-light);
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(22px, 3.4dvh, 27px);
-    line-height: 1.45;
-  }
-  
-  .prize__highlight {
-    display: inline-block;
-    position: relative;
-    color: #fbe3b4;
-  }
-  
-  .prize__highlight::after {
-    content: "";
-    position: absolute;
-    inset-inline: 10%;
-    bottom: -4px;
-    height: 3px;
-    border-radius: 50%;
-    background: var(--bs-gold);
-  }
-  
-  .signoff {
-    margin-top: auto;
-    padding-top: calc(var(--gap) * 1.6);
-  }
-  
-  .signoff__brand {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    margin: 0;
-    color: var(--bs-cream);
-    font-family: var(--font-latin);
-    font-weight: 600;
-    font-size: 14px;
-    letter-spacing: 0.42em;
-  }
-  
-  .signoff__line {
-    width: 48px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--bs-gold));
-  }
-  
-  .signoff__line:last-child {
-    transform: scaleX(-1);
-  }
-  
-  .signoff__text {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin: 8px 0 0;
-    color: var(--bs-peach);
-    font-size: 17px;
-    font-weight: 500;
-  }
-  
-  .signoff__text svg {
-    color: var(--bs-gold);
-  }
-  
-  
-  /* Confetti (one burst, CSS only) */
-  .confetti {
-    position: absolute;
-    inset: -40px -20px 0;
-    pointer-events: none;
-    overflow: hidden;
-  }
-  
-  .confetti__piece {
-    position: absolute;
-    top: -20px;
-    left: calc(4% + var(--i) * 8%);
-    width: 7px;
-    height: 18px;
-    border-radius: 3px;
-    background: var(--bs-gold-gradient);
-    opacity: 0;
-    animation: confetti 2.6s cubic-bezier(0.25, 0.6, 0.4, 1) calc(var(--i) * 0.09s) forwards;
-  }
-  
-  .confetti__piece:nth-child(3n) {
-    width: 10px;
-    height: 10px;
-    border-radius: 2px;
-  }
-  
-  .confetti__piece:nth-child(even) {
-    --drift: -40px;
-  }
+.success {
+  position: relative;
+  justify-content: center;
+  padding-block: var(--gap);
+}
+
+/* Confetti canvas over the whole screen (clicks go through) */
+.celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Check icon + rotating light rays + pulsing rings */
+.success__hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(84px, 12dvh, 104px);
+  aspect-ratio: 1;
+  margin-top: calc(var(--gap) * 1.4);
+}
+
+.success__rays {
+  position: absolute;
+  width: 300%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(246, 219, 164, 0.22) 0deg 7deg,
+    transparent 7deg 22deg
+  );
+  -webkit-mask-image: radial-gradient(closest-side, #000 25%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 25%, transparent 100%);
+  opacity: 0;
+  animation:
+    raysIn 1s ease 0.7s forwards,
+    raysTurn 24s linear 0.7s infinite;
+}
+
+.success__ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--bs-gold-light);
+  border-radius: 50%;
+  opacity: 0;
+  animation: ringOut 3.2s ease-out calc(0.85s + var(--i) * 0.3s) infinite;
+}
+
+.success__check {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  color: var(--bs-gold-light);
+  animation:
+    checkPop 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) 0.05s both,
+    checkGlow 2.4s ease-in-out 1.2s infinite;
+}
+
+.success__check svg {
+  width: 100%;
+  height: auto;
+}
+
+.check__ring {
+  stroke-dasharray: 176;
+  stroke-dashoffset: 176;
+  animation: draw 0.7s ease-out 0.15s forwards;
+}
+
+.check__tick {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: draw 0.4s ease-out 0.7s forwards;
+}
+
+/* "مبروك!" pops in, then a gold shimmer runs across it */
+.success__title {
+  position: relative;
+  margin: calc(var(--gap) * 0.9) 0 calc(var(--gap) * 0.9);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(40px, 6.8dvh, 58px);
+  line-height: 1.2;
+  outline: none;
+}
+
+.success__title-text {
+  display: inline-block;
+  padding: 0 0.1em;
+  background: linear-gradient(
+    100deg,
+    #f0eee9 0%,
+    #f0eee9 38%,
+    #fff3d6 46%,
+    #deb072 50%,
+    #fff3d6 54%,
+    #f0eee9 62%,
+    #f0eee9 100%
+  );
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.5));
+  animation:
+    titlePop 0.9s cubic-bezier(0.2, 1.7, 0.4, 1) 0.9s both,
+    shimmer 3.2s ease-in-out 2s infinite;
+}
+
+/* 4-point twinkling stars */
+.twinkle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(16px * var(--s));
+  height: calc(16px * var(--s));
+  background: var(--bs-gold-light);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  filter: drop-shadow(0 0 6px rgba(246, 219, 164, 0.9));
+  transform: scale(0);
+  animation: twinkle 2.2s ease-in-out var(--d) infinite;
+}
+
+/* Brush stroke wipes in from the right (RTL) */
+.success__brush {
+  animation: brushWipe 0.75s cubic-bezier(0.65, 0, 0.25, 1) 1.2s both;
+}
+
+.success__guess {
+  margin: calc(var(--gap) * 1.1) 0 0;
+  padding: 6px 16px;
+  border: 1px solid rgba(222, 176, 114, 0.4);
+  border-radius: 999px;
+  background: rgba(67, 20, 4, 0.5);
+  color: var(--bs-peach);
+  font-size: 15px;
+  animation: popIn 0.55s cubic-bezier(0.2, 1.5, 0.4, 1) 1.65s both;
+}
+
+.success__guess strong {
+  color: var(--bs-gold-light);
+}
+
+.success__lead {
+  margin: calc(var(--gap) * 1.1) 0 0;
+  color: var(--bs-cream);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(20px, 3dvh, 24px);
+  animation: riseIn 0.6s ease 1.85s both;
+}
+
+/* Prize card: rises, glows, a shine passes over it */
+.prize {
+  position: relative;
+  width: 100%;
+  margin-top: calc(var(--gap) * 1.3);
+  padding: 22px 22px 22px 64px;
+  border: 1.5px solid var(--bs-gold);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(47, 26, 14, 0.6), rgba(28, 12, 5, 0.75));
+  box-shadow: 0 0 30px rgba(226, 180, 116, 0.18), inset 0 0 24px rgba(226, 180, 116, 0.08);
+  animation:
+    riseIn 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) 2.05s both,
+    prizeGlow 2.6s ease-in-out 3s infinite;
+}
+
+.prize__shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.prize__shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 243, 214, 0.28) 50%, transparent 65%);
+  transform: translateX(110%);
+  animation: sweep 4.5s ease-in-out 2.8s infinite;
+}
+
+.prize__gift {
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+  transform: translateY(-50%) rotate(-10deg);
+  animation:
+    giftPop 0.8s cubic-bezier(0.2, 1.8, 0.4, 1) 2.35s both,
+    giftWiggle 3.2s ease-in-out 3.4s infinite;
+}
+
+/* Little sparks bursting out of the gift */
+.prize__spark {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bs-gold-light);
+  box-shadow: 0 0 8px var(--bs-gold-light);
+  opacity: 0;
+  animation: spark 3.2s ease-out calc(3.4s + var(--i) * 0.12s) infinite;
+}
+
+.prize__spark:nth-of-type(2) {
+  --tx: -18px;
+  --ty: -34px;
+}
+
+.prize__spark:nth-of-type(3) {
+  --tx: 22px;
+  --ty: -30px;
+}
+
+.prize__spark:nth-of-type(4) {
+  --tx: 2px;
+  --ty: -44px;
+}
+
+.prize__text {
+  position: relative;
+  margin: 0;
+  color: var(--bs-gold-light);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(22px, 3.4dvh, 27px);
+  line-height: 1.45;
+}
+
+.prize__highlight {
+  display: inline-block;
+  position: relative;
+  color: #fbe3b4;
+}
+
+/* Underline drawn from right to left */
+.prize__highlight::after {
+  content: "";
+  position: absolute;
+  inset-inline: 10%;
+  bottom: -4px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--bs-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  animation: underline 0.6s ease 2.7s forwards;
+}
+
+.signoff {
+  margin-top: auto;
+  padding-top: calc(var(--gap) * 1.6);
+  animation: riseIn 0.7s ease 2.9s both;
+}
+
+.signoff__brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  color: var(--bs-cream);
+  font-family: var(--font-latin);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.42em;
+}
+
+.signoff__line {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--bs-gold));
+}
+
+.signoff__line:last-child {
+  transform: scaleX(-1);
+}
+
+.signoff__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: var(--bs-peach);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.signoff__text svg {
+  color: var(--bs-gold);
+  animation: pinBounce 2s ease-in-out 3.6s infinite;
+}
   
   /* ---------- Animations ---------- */
   
@@ -791,11 +915,99 @@
     50% { transform: translateY(calc(-50% - 6px)) rotate(-6deg); }
   }
   
-  @keyframes confetti {
-    0% { opacity: 0; transform: translate(0, 0) rotate(0); }
-    10% { opacity: 1; }
-    100% { opacity: 0; transform: translate(var(--drift, 40px), 70dvh) rotate(540deg); }
-  }
+  /* Celebration */
+@keyframes checkPop {
+  0% { opacity: 0; transform: scale(0.3) rotate(-25deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes checkGlow {
+  0%, 100% { filter: drop-shadow(0 0 14px rgba(246, 219, 164, 0.55)); }
+  50% { filter: drop-shadow(0 0 30px rgba(246, 219, 164, 0.95)); }
+}
+
+@keyframes raysIn {
+  to { opacity: 1; }
+}
+
+@keyframes raysTurn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ringOut {
+  0% { opacity: 0.85; transform: scale(1); }
+  45%, 100% { opacity: 0; transform: scale(2.4); }
+}
+
+@keyframes titlePop {
+  0% { opacity: 0; transform: scale(0.3) translateY(20px); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  60%, 100% { background-position: 0% 0; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0); }
+  50% { opacity: 1; transform: scale(1) rotate(90deg); }
+}
+
+@keyframes brushWipe {
+  from { clip-path: inset(-30% -10% -30% 110%); }
+  to { clip-path: inset(-30% -10% -30% -10%); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes prizeGlow {
+  0%, 100% { box-shadow: 0 0 30px rgba(226, 180, 116, 0.18), inset 0 0 24px rgba(226, 180, 116, 0.08); }
+  50% { box-shadow: 0 0 46px rgba(226, 180, 116, 0.45), inset 0 0 30px rgba(226, 180, 116, 0.16); }
+}
+
+@keyframes sweep {
+  0% { transform: translateX(110%); }
+  40%, 100% { transform: translateX(-110%); }
+}
+
+@keyframes giftPop {
+  0% { opacity: 0; transform: translateY(-50%) scale(0) rotate(-60deg); }
+  100% { opacity: 1; transform: translateY(-50%) scale(1) rotate(-10deg); }
+}
+
+@keyframes giftWiggle {
+  0%, 60%, 100% { transform: translateY(-50%) rotate(-10deg); }
+  66% { transform: translateY(calc(-50% - 10px)) rotate(-18deg) scale(1.08); }
+  72% { transform: translateY(calc(-50% - 10px)) rotate(4deg) scale(1.08); }
+  78% { transform: translateY(calc(-50% - 4px)) rotate(-14deg); }
+  84% { transform: translateY(-50%) rotate(-6deg); }
+}
+
+@keyframes spark {
+  0%, 62% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  68% { opacity: 1; }
+  90%, 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1); }
+}
+
+@keyframes underline {
+  to { transform: scaleX(1); }
+}
+
+@keyframes pinBounce {
+  0%, 70%, 100% { transform: translateY(0); }
+  80% { transform: translateY(-5px); }
+  90% { transform: translateY(0); }
+}
   
   /* ---------- Short screens (Safari with toolbars, small phones) ---------- */
   
@@ -829,7 +1041,9 @@
       transition-duration: 0.01ms !important;
     }
   
-    .confetti {
+    .celebration,
+    .twinkle,
+    .prize__spark {
       display: none;
     }
   }
